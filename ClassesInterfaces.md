@@ -1,14 +1,16 @@
-Class Definition
-class Department {
+#1 Class Definition
+
+`class Department {
   name : string;
 
   constructor(n: string) {
     this.name = n;
   }
-}
+}`
 
-Instance of Class
-const department = new Department("Accounting");
+#1 Instance of Class
+
+`const department = new Department("Accounting");`
 
 Use of this
 For methods, can ensure that we use the this correctly by adding the this as an implicit argument to the method. This ensures that only classes of the this type can call this method (avoids problems where an object (not from class) is created with a pointer to the method but doesn’t match the rest of the class e.g. doesn’t have its fields and other methods.)
