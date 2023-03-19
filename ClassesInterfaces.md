@@ -1,14 +1,14 @@
-#1 Class Definition
+# Class Definition
 
-`class Department {
-  name : string;
+`class Department {`
+  `name : string;`
 
-  constructor(n: string) {
-    this.name = n;
-  }
-}`
+  `constructor(n: string) {`
+    `this.name = n;`
+  `}`
+`}`
 
-#1 Instance of Class
+# Instance of Class
 
 `const department = new Department("Accounting");`
 
