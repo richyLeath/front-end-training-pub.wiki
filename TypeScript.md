@@ -2,4 +2,4 @@
 
 [Compiler](compiler)
 
-[Classes and Interfaces](Classes and Interfaces)
+[Classes and Interfaces](ClassesInterfaces)
