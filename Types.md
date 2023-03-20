@@ -58,9 +58,11 @@ Const person : { name: string;  age : number; role : [number, string] } = {
 ### Enum
 * enum {NEW, OLD}
 * Added by typescript, automatically enumerated global constant identifiers
-* enum Role {ADMIN, READ_ONLY, AUTHOR)
 
-`Const person = {name: rich, age: 30, role: Role.AUTHOR};`
+```
+enum Role {ADMIN, READ_ONLY, AUTHOR)
+Const person = {name: rich, age: 30, role: Role.AUTHOR};`
+```
 
 ### Any
 
@@ -69,18 +71,22 @@ Const person : { name: string;  age : number; role : [number, string] } = {
 ### Union
 * Can declare a type as a union, where a variable/param can be more than one type but not any. 
 * This is done using the | to separate the types it can be.
+
 `Function add(input1 : string | number, input2: string | number);`
 
 ### Literal
 
 * Can declare a literal i.e a specific value of a type e.g. 5, ‘rich’
 * Often used with union to provide options e.g. ‘as-number’ | ‘as-text’
+
 `function add (input1: number | string, input2: number | string, resultConversion : 'as-number' | 'as-text') {`
 
 ### Alias 
 * Can rename something to have an alias, useful when the thing being renamed is complex.
 * Use the word type e.g.
+
   `type Combinable = number | string;`
+
 * Can also create aliases for objects
 
 ```
@@ -93,8 +99,11 @@ function greet(user: User) {
 ### Return types
 
 * Can explicitly declare the return type of a function but this is rarely necessary as it is inferred.
+
   `Function add (num1: number, num2: number) : number { return num1 + num2};`
+
 * If the function didn’t return anything (no return statement) or just had returns with no value, it would be returning void as its type 
+
   `Function printName (name : string) : void { console.log(‘Your name is ‘ + name) };`
 
 ### Function types
