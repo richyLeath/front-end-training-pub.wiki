@@ -1,7 +1,7 @@
 ## Generics functions
 
 ```
-function merge<Typ, U>(objA: Typ, objB: U) {
+function merge<T, U>(objA: T, objB: U) {
   
   let combined = {};
 
