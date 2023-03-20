@@ -152,7 +152,12 @@ Finally, to obtain the instance of the class in your code
 
 `const it = ITDepartment.getInstance();`
 
+# INTERFACES
+
+Note: Interfaces only exist in typescript, after compilation they will not be included in the js code. They only force behaviour and structure on the classes in the js.
+
 ## Defining an interface
+
 
 '''
 interface Person {
