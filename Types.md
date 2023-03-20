@@ -1,15 +1,15 @@
 ## Declaring types
 1. Should declare for parameters of a function
 
-'Function Add (firstNum: number, secNum: number, show: Boolean);'
+`Function Add (firstNum: number, secNum: number, show: Boolean);`
 
 2. Don’t need to declare for a variable when it can be known from inference
 
-'Const count = 5; // doesn’t need the ‘count : number = 5’'
+`Const count = 5; // doesn’t need the ‘count : number = 5’`
 
 3. If you don’t assign a value for a variable, should give its type.
 
-'let score : number;'
+`let score : number;`
 
 ## Core Types
 1)	number : 
