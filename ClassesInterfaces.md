@@ -97,7 +97,8 @@ class Department {
   static createEmployee(name: string) {
     return {name: name};
   }
-``
+```
+
 To access them, use the class name (this includes if you access them from non static methods within the class):
 
 ```
