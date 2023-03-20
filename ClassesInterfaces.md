@@ -152,5 +152,63 @@ Finally, to obtain the instance of the class in your code
 
 `const it = ITDepartment.getInstance();`
 
+## Defining an interface
 
+'''
+interface Person {
+  name: string;
+  age:  number;
+
+  greet(phrase: string) : void;
+}
+'''
+
+And to create an object directly off this interface
+
+'''
+let userOne : Person;
+
+userOne = {
+  name: 'Jack',
+  age: 23,
+
+  greet(phrase: string) {
+    console.log("Hello " + phrase);
+  }
+
+}
+userOne.greet("World");
+'''
+
+## Interfaces with classes
+
+You can use the intertface when declaring the class so that the properties and methods in the interface have to be defined in the class
+
+```
+interface Greetable {
+  name: string;
+  greet(phrase: string) : void;
+}
+
+class Person implements Greetable {
+  name: string;
+  age:  number = 30;
+
+  constructor(aName : string) {
+    this.name = aName;
+  }
+
+  greet(phrase: string) {
+    console.log(phrase + ' ' + this.name);
+  }
+}
+```
+
+Then you can just use the class as normal
+
+```
+let userOne : Person;
+userOne = new Person("Doug");
+userOne.greet("Hello");
+```
 
