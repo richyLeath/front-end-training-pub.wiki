@@ -12,7 +12,7 @@
    `let score : number;`
 
 ## Core Types
-#### number 
+### number 
 * 1, 5.3, -10
 * All numbers, no differentiation between integers or floats.
 
