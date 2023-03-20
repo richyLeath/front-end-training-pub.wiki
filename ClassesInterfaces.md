@@ -130,6 +130,7 @@ class ITDepartment extends Department {
 Allows the enforcement of only a single instance of a class.
 
 First, create a static instance of class within the class itself
+
 `private static instance : ITDepartment;`
 
 Then create a static getInstance method to return that instance.
@@ -148,6 +149,7 @@ Ensure the actual constructor is private so it can’t be access outside of the 
 `private constructor(id: number, public admins: string[], report: string) {`
 
 Finally, to obtain the instance of the class in your code
+
 `const it = ITDepartment.getInstance();`
 
 
