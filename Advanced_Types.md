@@ -137,3 +137,49 @@ const erroBag: ErrorContainer = {
 ```
 
 ## Function overloads
+
+By overloading a function declaration where the type(s) are a union, you can specify what the return parameter will be. This will allow you to use the
+return value as that specific type.
+
+```
+type Combinable = string | number;
+
+function add(a: number, b: number) : number;
+function add(a: string, b: string) : string;
+function add(a: string, b: number) : string;
+function add(a: number, b: string) : string;
+function add(a: Combinable, b: Combinable) {
+  if (typeof a === 'string' || typeof b === 'string') {
+    return a.toString() + b.toString();
+  }
+
+  return a + b;
+}
+
+const result = add('Rich', 'Land');
+result.split(' ');
+```
+
+## Optional Chaining
+Can use the **?** symbol when trying to access nested properties of objects in case of objects not existing and causing an error. If an object is null when using the ?, nothing will happen (same as if you'd put it in a if (<obj> !== null) block) 
+
+```
+const fetchedUserData = {
+  id: 'u1',
+  name: 'Max',
+  job: {title: 'CEO', description: ' My own company'}
+};
+
+console.log(fetchedUserData?.job?.title);
+```
+
+# Nullish coalescing
+
+If want to have an alternative if the value being checked is null or undefined, can use the **??** symbols to provide that alternative.
+
+```
+const userInput = null;
+
+const storedData = userInput ?? 'DEFAULT';
+console.log(storedData); // will show 'DEFAULT' as userInput was null
+```
