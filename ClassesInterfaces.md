@@ -212,3 +212,82 @@ userOne = new Person("Doug");
 userOne.greet("Hello");
 ```
 
+## Readonly
+
+Can set the properties of the interface to be readonly, so that they can only be set once in the class
+```
+interface Greetable {
+  name: string;
+```
+
+In the class, you don't have to specify that its readonly, it will automatically just enforce it
+
+```
+class Person implements Greetable {
+  name: string;
+```
+
+## Extending Interfaces
+
+You can extend interfaces 
+
+```
+interface Named {
+  name: string;
+}
+
+interface Greetable extends Named {
+  greet(phrase: string) : void;
+}
+
+class Person implements Greetable {
+```
+
+## Interfaces as function types
+
+Can use interfaces to be used as function types, although just declaring a function type is more common
+
+```
+interface AddFn {
+  (n1: number, n2: number) : number;
+}
+
+let myFunc : AddFn;
+
+myFunc = (one: number, two: number) : number => {
+  return one + two;
+};
+
+const result = myFunc(10, 10);
+```
+
+## Optional properties and parameters
+
+You can set properties and parameters to be optional by using the ?
+
+If you set it in an interface, it means the class that extends the interface doesn't have to implement it
+
+```
+interface Greetable {
+  name: string;
+  outputValue?: string;
+}
+```
+
+You can also have this in the class to show that a value doesn't have to be set, you would need to have logic to ensure you deal with this.
+
+```
+interface Greetable {
+  name?: string;
+}
+
+class Person implements Greetable {
+  name?: string;
+  age:  number = 30;
+
+  constructor(aName?: string) {
+    if (aName) {
+      this.name = aName;
+    }
+  }
+```
