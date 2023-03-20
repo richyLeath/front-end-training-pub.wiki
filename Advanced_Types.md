@@ -66,3 +66,74 @@ if (vehicle instanceof Truck) {
   vehicle.truckOnlyMethod();
 }
 ```
+
+## Discriminated Unions
+
+A pattern when using object types with unions to make guards available. Useful for interface unions.
+In the interface/object, create a type property and set it to a specific value. This can then be checked against.
+
+```
+// Discriminated Unions
+interface Bird {
+  type: 'bird';
+  flyingSpeed: number;
+}
+
+interface Horse {
+  type: 'horse';
+  runningSpeed: number;
+}
+
+type Animal = Bird | Horse;
+
+function moveAnimal(animal: Animal) {
+  let speed : number;
+  switch(animal.type) {
+    case 'bird':
+      speed = animal.flyingSpeed;
+      break;
+    case 'horse':
+      speed = animal.runningSpeed;
+      break;
+  }
+}
+```
+
+## Type Casting
+Sometimes you may need to cast to a specific type so that you can use one of its specific methods/properties. For instance, getting html elements from the DOM.
+
+Two ways you can do this:
+First uses angled brackets.
+
+```
+const userInputElement = <HTMLInputElement>document.getElementById('user-input')!;
+```
+
+This may clash with Reacts use of angled brackets so second way using **as** keyword.
+
+```
+const userInputElement = document.getElementById('user-input')! as HTMLInputElement;
+```
+
+## Index Properties
+
+Allows you to specify a set of properties where you don't know how many there will be but they will all be of the same type. 
+Restrictions:
+* Works for strings, numbers, symbols only.
+* Can have other properties in the object but they need to have the same type as the index property
+
+```
+interface ErrorContainer {
+
+  // [<name of property>: <name type>] : <type value>
+  [prop: string] : string;
+}
+
+const erroBag: ErrorContainer = {
+  email: 'Not a valid email!',
+  status: 'Very bad',
+  userName: 'Must start with a capital'
+}
+```
+
+## Function overloads
