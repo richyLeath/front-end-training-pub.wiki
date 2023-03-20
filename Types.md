@@ -1,7 +1,7 @@
 ## Declaring types
 1. Should declare for parameters of a function
 
-`Function Add (firstNum: number, secNum: number, show: Boolean);`
+   `Function Add (firstNum: number, secNum: number, show: Boolean);`
 
 2. Don’t need to declare for a variable when it can be known from inference
 
