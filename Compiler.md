@@ -46,8 +46,8 @@ The rootdir allows you to specify where your source (ts) files should reside. E.
 Can set “strict” true/false or can set individual strictness
 * noImplicitAny: If true, need to set the type of parameters, can’t assume any.
 * strictNullChecks: If true, show error if value could be null
-** need to use ! after value for any value that may be null to show you guarantee it will have a value.
-** If you don’t know it will be present, wrap the code using the value in a scope, based on the presence of the value e.g. if (button) { … }
+  * need to use ! after value for any value that may be null to show you guarantee it will have a value.
+  * If you don’t know it will be present, wrap the code using the value in a scope, based on the presence of the value e.g. if (button) { … }
 * strictFunctionTypes: Can impact on working with inheritance of function types.
 * strictBindCallApply: When you have an argument to an event handler, ensures you bind a value to that handler for that arguement e.g. onClickHandler.bind(null, “I must include this value”);
 * alwaysStrict: ensures the js files always include the using strict tag.
