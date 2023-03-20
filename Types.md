@@ -5,16 +5,17 @@
 
 2. Don’t need to declare for a variable when it can be known from inference
 
-`Const count = 5; // doesn’t need the ‘count : number = 5’`
+   `Const count = 5; // doesn’t need the ‘count : number = 5’`
 
 3. If you don’t assign a value for a variable, should give its type.
 
-`let score : number;`
+   `let score : number;`
 
 ## Core Types
-1)	number : 
-•	1, 5.3, -10
-•	All numbers, no differentiation between integers or floats.
+#### number 
+* 1, 5.3, -10
+* All numbers, no differentiation between integers or floats.
+
 2)	string : 
 •	‘Hi’, “Hi”, `Hi’
 •	All text values
