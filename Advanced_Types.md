@@ -173,7 +173,7 @@ const fetchedUserData = {
 console.log(fetchedUserData?.job?.title);
 ```
 
-# Nullish coalescing
+## Nullish coalescing
 
 If want to have an alternative if the value being checked is null or undefined, can use the **??** symbols to provide that alternative.
 
