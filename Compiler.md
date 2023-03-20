@@ -57,7 +57,7 @@ Can set “strict” true/false or can set individual strictness
 * noUnusedParameters: show error if you don’t use a parameter
 * noImplicitReturns: show error if you leave a path in a function that doesn’t have a return when other paths do. Must at least have return;
 
-# Debugging in VS Code
+## Debugging in VS Code
 * Enable sourceMap in tsconfig.js
 * Go to Run and start debugging
 * Select webapp: Chrome
