@@ -58,7 +58,7 @@ Can also set something as default in the file e.g. could set Draggable as export
 
 Then to import:
 
-`import Draggable from  './drag-and-drop.js';
+`import Draggable from  './drag-and-drop.js;'`
 
 ### importing constants
 
