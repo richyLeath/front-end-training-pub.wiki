@@ -7,3 +7,5 @@
 [Advanced Types](Advanced_Types)
 
 [Generics](Generics)
+
+[Modules](Modules)
