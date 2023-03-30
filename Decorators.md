@@ -96,7 +96,7 @@ function withNameTemplate(template: string, hookId: string) {
   };
 }
 
-// @Logger('LOGGING - PERSON')
+@Logger('LOGGING - PERSON')
 @withNameTemplate('<h1> </h1>', 'app')
 class Person {
   name = 'Max';
@@ -107,3 +107,161 @@ class Person {
 }
 ```
 
+## Adding Multiple Decorators
+
+Can have multiple decorators to a single class
+The factories are called in order of how they are declared (top down) but the actual calling of the decorators will be in reverse order (bottom up)
+
+```
+@Logger('LOGGING - PERSON')
+@withNameTemplate('<h1> </h1>', 'app')
+class Person {
+  name = 'Max';
+```
+
+## Property decorators
+
+These will be called when the class the property is in is defined
+The target will be the prototype of the object(if non static)
+propertyName will be the name of the property
+
+```
+// Property decorator
+function Log(target: any, propertyName: string) {
+  console.log('Property decorator');
+  console.log(target, propertyName);
+}
+
+class Product {
+
+  @Log
+  title: string;
+  _price: number;
+
+  set price(val: number) {
+    if (val >0) {
+      this._price = val;
+    }
+  }
+
+  constructor(t: string, p: number) {
+    this.title = t;
+    this._price = p;
+  }
+
+  getPriceWithTax(tax: number) {
+    return this._price * (1 + tax);
+  }
+}
+```
+
+## Accessor decorator
+
+// Accessor decorator
+These will be called when the class the accessor is in is defined
+The target will be the prototype of the object(if non static)
+name will be the name of the accessor e.g. price
+descriptor will be a Property Descriptor, an object describing the property
+
+```
+function Log2(target: any, name: string, descriptor: PropertyDescriptor) {
+  console.log('Accessor decorator');
+  console.log(target);
+  console.log(name);
+  console.log(descriptor);
+
+}
+
+class Product {
+  @Log
+  title: string;
+  _price: number;
+
+  @Log2
+  set price(val: number) {
+    if (val >0) {
+      this._price = val;
+    }
+  }
+```
+
+## Method decorator
+
+These will be called when the class the method is in is defined
+The target will be the prototype of the object(if non static)
+name will be the name of the method (string or Symbol) e.g. getPriceWithTax
+descriptor will be a Property Descriptor, an object describing the method
+
+```
+function Log3(target: any, name: string | Symbol, descriptor: PropertyDescriptor) {
+  console.log('Method decorator');
+  console.log(target);
+  console.log(name);
+  console.log(descriptor);
+}
+
+class Product {
+
+  @Log
+  title: string;
+  _price: number;
+
+  @Log2
+  set price(val: number) {
+    if (val >0) {
+      this._price = val;
+    }
+  }
+
+  constructor(t: string, p: number) {
+    this.title = t;
+    this._price = p;
+  }
+
+  @Log3
+  getPriceWithTax(tax: number) {
+    return this._price * (1 + tax);
+  }
+}
+```
+
+## Parameter Decorator
+These will be called when the class the method is in is defined
+The target will be the prototype of the object(if non static)
+name will be the name of the method (string or Symbol) that the parameter is of e.g. getPriceWithTax
+index will be the index (starting 0) position of the parameter in the list of parameters
+
+
+```
+//parameter decorator
+function Log4(target: any, name: string | Symbol, index: number) {
+  console.log('Parameter decorator');
+  console.log(target);
+  console.log(name);
+  console.log(index);
+}
+
+class Product {
+
+  @Log
+  title: string;
+  _price: number;
+
+  @Log2
+  set price(val: number) {
+    if (val >0) {
+      this._price = val;
+    }
+  }
+
+  constructor(t: string, p: number) {
+    this.title = t;
+    this._price = p;
+  }
+
+  @Log3
+  getPriceWithTax(@Log4 tax: number) {
+    return this._price * (1 + tax);
+  }
+}
+```
