@@ -265,3 +265,126 @@ class Product {
   }
 }
 ```
+
+## Returning and changing a class in a decorator
+
+Class decorators can be made to return values 
+For a class decorator, you can return a constructor function that replaces the class which you are decorating. i.e. you can extend that class with additional functionality
+
+```
+function withNameTemplateThatReturns(template: string, hookId: string) {
+  
+  return function <T extends { new (...args: any[]): { name: string } }>(
+    originalConstructor: T
+  ) {
+    return class extends originalConstructor {
+      constructor(..._: any[]) {
+        super();
+
+        const hookElement = document.getElementById(hookId);
+
+        if (hookElement) {
+          hookElement.innerHTML = template;
+
+          // querying
+          hookElement.querySelector('h1')!.textContent = this.name;
+        }
+      }
+    };
+  };
+}
+
+// @Logger('LOGGING - PERSON')
+// @withNameTemplate('<h1> </h1>', 'app')
+@withNameTemplateThatReturns('<h1> </h1>', 'app')
+class Person {
+  name = 'Max';
+
+  constructor() {
+    console.log('Creating a person ...');
+  }
+}
+```
+
+### Breakdown of what is happening
+
+The return type will be a class that extends from the constructor function of the decorated class
+Can use the keyword class to show we are returning a constructor function
+By using extends for the originalConstructor, we are able to keep properties from the original class
+
+`return **class** extends originalConstructor { `
+
+In the new constructor function, need to call super to ensure we are calling the original constructor function
+Also the constructor parameters has to show (using ...) that we could have any amount of parameters but (by using _ for its name) that we don't care about them as we don't use them 
+
+```
+ constructor(..._: any[]) {
+        super();
+```
+
+Functionality can be implemented in the constructor
+
+```
+ const hookElement = document.getElementById(hookId);
+
+ if (hookElement) {
+   hookElement.innerHTML = template;
+
+   // querying
+   hookElement.querySelector('h1')!.textContent = this.name;
+}
+```
+
+Where we setup the actual decorator to be returned, we need to specify that the type of class we are dealing with (T) extends from a class that accepts any number of arguments and returns an object that contains a name string. This is because we use the name string in the returned constructor functionality so a name property must exist.
+
+```
+return function <T extends { new (...args: any[]): { name: string } }>(
+    originalConstructor: T
+  ) {
+```
+
+### Accessor and Method decorators returning values.
+Accessors and methods can return a PropertyDescriptor value, so that the original PropertyDescriptor of the accessor/method is modified e.g. can change values of the properties like writable, enumerable.
+
+Can use this to bind the 'this' to an object when its being called by an eventHandler which otherwise wouldn't be able to access the this.
+
+```
+function Autobind( _: any,  _2 : string, descriptor: PropertyDescriptor) {
+  
+  const originalMethod = descriptor.value;
+  const adjDescriptor : PropertyDescriptor = {
+    configurable: true,
+    enumerable: false,
+
+    // having this get allows this extra code to be executed before the actual method property is executed
+    get() {
+
+      // binding boundFn to the original method where we bind the 'this' to it. The 'this' will be of the
+      // original object the method is on.
+      const boundFn = originalMethod.bind(this);
+      return boundFn;
+    }
+  }
+
+  // return the new Descriptor object, overriding the original Descriptor
+  return adjDescriptor;
+}
+
+class Printer {
+  message = 'this works';
+
+  @Autobind
+  showMessage() {
+    console.log(this.message);
+  }
+}
+
+const p = new Printer();
+
+const button = document.querySelector('button');
+
+button?.addEventListener('click', p.showMessage);
+```
+
+
+
