@@ -388,5 +388,5 @@ button?.addEventListener('click', p.showMessage);
 
 ## Decorators for Validation
 
-
+TODO - see the udemy course to update these notes
 
