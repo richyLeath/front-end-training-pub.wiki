@@ -17,17 +17,25 @@ To actually modify the state in the store, send an action that will be read by t
 
 ## Simple example using createStore (now deprecated)
 
+### Creating the reducer and the store
+First need to create the reducer. This can accept different action types and update the state accordingly.
+For the parameters **state ** is the previous state of the state, action is the action being invoked. 
+This reducer has been setup so it knows the action will have a type property, which will indicate the type of action.
+The state will be an object with a counter property.
+
+Once the reducer is defined, the createStore function can be called to create the store with this reducer.
+
 ```
 import {createStore} from 'redux';
 
-const counterReducer = (state = 0, action) => {
+const counterReducer = (state = {counter: 0}, action) => {
 
   if (action.type === 'increment') {
-    return {counter: state + 1};
+    return {counter: state.counter + 1};
   }
 
   if (action.type === 'decrement') {
-    return {counter: state - 1};
+    return {counter: state.counter - 1};
   }
 
   return state;
@@ -37,3 +45,25 @@ const store = createStore(counterReducer);
 
 export default store;
 ``` 
+
+### Providing access to the store
+
+The store can be accessed by using the <Provider> made available from 'react-redux': 
+
+`import { Provider } from 'react-redux';`
+
+Need to import the store so it knows which store we are using e.g. if I created my store in store/index.js
+
+`import store from '.store/index';`
+
+Then use the Provider to wrap the highest level component you want the store to be available at, showing which store this provides for
+
+```
+root.render(
+  <Provider store={store}>
+    <App />
+  </Provider>);
+```
+
+
+
