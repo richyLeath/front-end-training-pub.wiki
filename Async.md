@@ -246,6 +246,9 @@ Promise.all([getPosition(), setTimer(1000)]).then(promiseData => {
 });
 ```
 
+## Promise allSettled
+
+This is similar to Promise.all but waits until all the promises have resolved, even if one errors and then returns an array of objects that include the data and a report (e.g. showing if there was an error).
 
  
 
