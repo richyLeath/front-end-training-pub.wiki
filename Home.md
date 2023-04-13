@@ -4,5 +4,7 @@ FRONT END TRAINING WIKI
 
 [React](React)
 
+[Javascript](Javascript)
+
 
 
