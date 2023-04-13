@@ -213,19 +213,13 @@ trackUserHandler();
 console.log('After Track function');
 ```
 
-Before Track function // Called before the function
-
-In trackUserHandler // in the function
-
-Calling getPosition // in the function
-
-After Track function // After exiting the function, in the main flow
-
-Calling setTimer // back in the function after the getPosition returns
-
-Showing timer and position data // after the setTimer returns
-
-Done! GeolocationPosition {coords: GeolocationCoordinates, timestamp: 1681405294707}
+* Before Track function // Called before the function
+* In trackUserHandler // in the function
+* Calling getPosition // in the function
+* After Track function // After exiting the function, in the main flow
+* Calling setTimer // back in the function after the getPosition returns
+* Showing timer and position data // after the setTimer returns
+* Done! GeolocationPosition {coords: GeolocationCoordinates, timestamp: 1681405294707}
 
 
 
