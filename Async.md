@@ -221,6 +221,33 @@ console.log('After Track function');
 * Showing timer and position data // after the setTimer returns
 * Done! GeolocationPosition {coords: GeolocationCoordinates, timestamp: 1681405294707}
 
+For error handling, can just use standard try catch block
+
+## Promise Race
+
+If you want 2 promises to be called at the same time but only wait on the one that resolves first, can use Promise.race(). 
+Note: The second promise isn't cancelled, its just ignored.
+
+```
+Promise.race([getPosition(), setTimer(1000)]).then(data => {
+  // will console log the result of whichever of the 2 promises returns first
+  console.log(data);
+});
+```
+
+## Promise All
+This can be used to call a number of promises and get back the data from all of them in an array when all the promises have finished.
+Note: if there is an error in one of the promises, it will return with the error and won't wait on any unresolved promises.
+
+```
+Promise.all([getPosition(), setTimer(1000)]).then(promiseData => {
+  // will console log the result of both the 2 promises e.g.  [Position, "Done!"]  
+  console.log(promiseData);
+});
+```
+
+
+ 
 
 
 
