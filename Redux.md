@@ -65,5 +65,43 @@ root.render(
   </Provider>);
 ```
 
+## Using Redux Data in React Components
 
+Where you need to use the state kept in the store, you can use the useSelector hook. This accepts a function which takes the state as a parameter and will return a part of the entire redux state (the part you care about for this component). If that part of the state changes, the code containing the useSelector hood will be revaluated so you are always using the most currect state.
+
+```
+import { useSelector } from 'react-redux';
+import classes from './Counter.module.css';
+
+const Counter = () => {
+
+  const counter = useSelector(state => state.counter);
+  const toggleCounterHandler = () => {};
+
+  return (
+    <main className={classes.counter}>
+      <h1>Redux Counter</h1>
+      <div className={classes.value}>{counter}</div>
+      <button onClick={toggleCounterHandler}>Toggle Counter</button>
+    </main>
+  );
+};
+
+export default Counter;
+```
+
+## Dispatching Actions From Inside Components
+
+Within the component, we can use the useDispatch hook to provide us with a dispatch function for updating the store. We then call that dispatch method, ensuring we identify (in this case by setting the type='increment') what code should be invoked in the resolver.
+
+```
+const dispatch = useDispatch();
+
+ const incrementHandler = () => {
+    dispatch({type: 'increment'});
+  }
+
+ <button onClick={incrementHandler} className={classes.counter_button}>Increment</button>
+
+```
 
