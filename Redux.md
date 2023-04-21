@@ -105,3 +105,141 @@ const dispatch = useDispatch();
 
 ```
 
+## Adding payloads to actions
+
+We often want to pass data to the resolver to use with updating the state. This is just done by adding another property to the action.
+
+```
+const counterReducer = (state = {counter: 0}, action) => {
+
+  if (action.type === 'increase') {
+    return {counter: state.counter + action.amount};
+  }
+```
+
+```
+const increaseHandler = () => {
+    dispatch({type: 'increase',
+              amount: 5});
+  }
+
+<button onClick={increaseHandler} className={classes.counter_button}>Increase by 5</button>
+```
+
+## Adding additional state
+
+The redux store can hold multiple bits of state, which can then be accessed in the same way.
+
+In the store, you setup the reducer to have and use the new state. Note: the existing state handling needs to also handle the additional state.
+
+```
+const initialState = {counter: 0,
+                      showCounter: true};
+
+const counterReducer = (state = initialState, action) => {
+
+  if (action.type === 'toggle') {
+    return {counter: state.counter,
+            showCounter: !state.showCounter};
+  }
+
+  if (action.type === 'increase') {
+    return {counter: state.counter + action.amount,
+           showCounter: state.showCounter};
+  }
+
+```
+
+The showCounter state can then be accessed and used by using the useSelector hook
+```
+const show = useSelector(state => state.showCounter);
+
+
+{show && <div className={classes.value}>{counter}</div>}
+```
+
+## How to work with Redux correctly.
+
+IMPORTANT: Always must create a new object to be returned from the reducer, never update the state that is provided. Otherwise potential errors will occur.
+
+## Redux Toolkit
+
+Provides functionality that helps with using redux.
+
+npm install @reduxjs/toolkit 
+
+## Creating a slice
+
+A slice is a part of the state. You would put related parts of the state together in a slice and have different parts of state in separate slices. You do this by using the toolkit function createSlice.
+This takes a name for the slice, the initial state and the reducers. 
+The reducers are named functions: The make use of internal code which allows you to make calls which appear to update the provided existing state directly. The internal code will then insure that actual copies of the state are made but from a user perspective, it allows you to manipulate the provided state object.
+
+```
+import {createSlice} from '@reduxjs/toolkit'
+
+const initialState = {counter: 0,
+                      showCounter: true};
+
+const counterSlice = createSlice ({
+  name: 'counter',
+  initialState: initialState,
+  reducers: {
+    increment(state) {
+      state.counter++;
+    },
+    decrement(state) {
+      state.counter--;
+    },
+    increase(state, action) {
+      state.counter += action.payload;
+    },
+    toggle(state) {
+      state.showCounter = !state.showCounter;
+    }
+  }
+
+}
+) ;                     
+```
+
+## Using the slice
+
+To add the slice to the store, we use the configureStore (rather than the createStore) function to add reducers to the store.
+
+To add a single reducer:
+
+```
+const store = configureStore(counterSlice.reducer);
+```
+
+To add multiple reducers i.e. reducers from multiple stores, can add an object where the different reducers are passed alongside any property names. Behind the scenes, the reducers will be merged in to a single reducer.
+
+```
+const store = configureStore(
+                {counter: counterSlice.reducer,
+                 other: otherSlice.reducer
+                });
+```
+
+## Actions in redux toolkit
+
+When using the toolkit, you don't need to create the actions (with the type property needed to indentify which reducer method to call) yourself, reduce toolkit automatically provides these and does the type setting behind the scenes. You can then export these actions for use
+
+`export const counterActions = counterSlice.actions;`
+
+To then use the actions, we import the counterActions and call methods on them, named the same as the reducers, which will return an action object which can be used in the dispatch method.
+
+```
+const toggleCounterHandler = () => {
+    dispatch(counterActions.toggle());
+  };
+```
+
+If you have data to pass in the action to the reducer, you just pass this as an argument to the function. Behind the scenes, this will be added to the action object as a property named payload. Therefore the reducer itself should refer to data it uses via the payload property.
+
+```
+const increaseHandler = () => {
+    dispatch(counterActions.increase(5));
+  }
+```
+
