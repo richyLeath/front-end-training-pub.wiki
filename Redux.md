@@ -209,15 +209,17 @@ To add the slice to the store, we use the configureStore (rather than the create
 To add a single reducer:
 
 ```
-const store = configureStore(counterSlice.reducer);
+const store = configureStore({
+  reducer: counterSlice.reducer
+});
 ```
 
 To add multiple reducers i.e. reducers from multiple stores, can add an object where the different reducers are passed alongside any property names. Behind the scenes, the reducers will be merged in to a single reducer.
 
 ```
-const store = configureStore(
-                {counter: counterSlice.reducer,
-                 other: otherSlice.reducer
+const store = configureStore({
+                reducer: {counter: counterSlice.reducer,
+                          other: otherSlice.reducer}
                 });
 ```
 
