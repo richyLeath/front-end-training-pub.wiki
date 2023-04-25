@@ -245,3 +245,128 @@ const increaseHandler = () => {
   }
 ```
 
+## Working with multiple slices
+
+To work with multiple slices, you just need to pass an object as the reducer property when you configure the store. Each of the slices should have a named key to the slice reducer.
+
+```
+const store = configureStore({
+  reducer: {counter: counterSlice.reducer,
+            authentication: authenticationSlice.reducer 
+  }
+}
+);
+``` 
+
+You just use this named key when you want to access the state.
+
+`const loggedIn = useSelector(state => state.authentication.isAuthenticated);`
+
+# Side effects and async code
+
+Side effects and async code can't be written inside reducers (Its not allowed). There are a couple of methods to get around this.
+
+## Using useEffect
+The reducer can be left as before to do all the logic required of updating the state. Then a useEffect hook reacts to the change in this state and does the side effect/async code with the state.
+
+```
+const cart = useSelector((state) => state.cart);
+
+  useEffect(() => {
+    fetch(
+      'https://react-http-training-bdb29-default-rtdb.europe-west1.firebasedatabase.app/cart.json',   
+      {
+        method: 'PUT',
+        body: JSON.stringify(cart),
+      }
+    );
+  }, [cart]);
+```
+
+## Thunks
+
+what is a thunk?
+
+A function that delays an action until later
+
+For action creators, a thunk is an action creator function that does NOT return the action itself but returns another function which eventually returns the action.
+
+Redux toolkit accepts two types of argument to its dispatch function, functions that return action objects or functions that return other functions. If its the functions that return functions, redux will recognise this and call this function with the dispatch function as an argument to it.
+
+Where we create the cart slice:
+
+```
+
+// export the function that will return a function
+export const sendCartData = (cart) => {
+
+  // the function to be returned, accepts the dispatch and is async
+  return async (dispatch) => {
+
+    // uses the dispatch function supplied to it
+    dispatch(
+      uiActions.showNotification({
+        status: 'pending',
+        title: 'Sending...',
+        message: 'Sending cart data!',
+      })
+    );
+    
+    // contains another async function for doing the actual http request
+    const sendRequest = async () => {
+      const response = await fetch(
+        'https://react-http-training-bdb29-default-rtdb.europe-west1.firebasedatabase.app/cart.json',
+        {
+          method: 'PUT',
+          body: JSON.stringify(cart),
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error('Sending cart data failed');
+      }
+    };
+
+    // can then call the http request function
+    try {
+      await sendRequest();
+
+      dispatch(
+        uiActions.showNotification({
+          status: 'success',
+          title: 'Success...',
+          message: 'Sent cart data successfully!',
+        })
+      );
+    } catch (error) {
+      dispatch(
+        uiActions.showNotification({
+          status: 'error',
+          title: 'Error...',
+          message: 'Sending cart data failed!',
+        })
+      );
+    }   
+  };
+};
+```
+
+Can call the function in the dispatch method, redux will do the calling of the returned function. This is done in the useEffect so we still react to the changes in the state of the cart.
+
+```
+ useEffect(() => {
+
+    if (isInitialised === false)
+    {
+      isInitialised = true;
+      return;
+    }
+
+    dispatch(sendCartData(cart));   
+
+  }, [cart, dispatch]);
+```
+
+## Redux Devtools
+
+This is a chrome extension (recommended) or standalone app that can be downloaded and used for debugging redux. It shows how state has changed in the redux, allowing you to view each state change.
