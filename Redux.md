@@ -214,7 +214,7 @@ const store = configureStore({
 });
 ```
 
-To add multiple reducers i.e. reducers from multiple stores, can add an object where the different reducers are passed alongside any property names. Behind the scenes, the reducers will be merged in to a single reducer.
+To add multiple reducers i.e. reducers from multiple slices, can add an object where the different reducers are passed alongside any property names. Behind the scenes, the reducers will be merged in to a single reducer.
 
 ```
 const store = configureStore({
