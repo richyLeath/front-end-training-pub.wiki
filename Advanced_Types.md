@@ -183,3 +183,39 @@ const userInput = null;
 const storedData = userInput ?? 'DEFAULT';
 console.log(storedData); // will show 'DEFAULT' as userInput was null
 ```
+
+## Keyof and Lookup types
+
+An indexed type query keyof T yields the type of permitted property names for T. A keyof T type is considered a subtype of string.
+
+```
+interface Person {
+  name: string;
+  age: number;
+  location: string;
+}
+type K1 = keyof Person; // "name" | "age" | "location"
+```
+
+Indexed access types, also called lookup types give you the type from inside another type/interface etc. Syntactically, they look exactly like an element access, but are written as types:
+
+```
+type P1 = Person["name"]; // string
+type P2 = Person["name" | "age"]; // string | number
+```
+
+Combining the keyof and lookup
+
+```
+export interface AssuranceValidityLengthMap {
+  UNKNOWN: 0;
+  NONE: 1;
+  ONE_MONTH: 2;
+}
+
+// The key of will return "UNKOWN" | "NONE" | "ONE_MONTH"
+// Using this union in the lookup  on AssuranceValidityLengthMap will provide a union of allowed values: 0 | 1 | 2 
+validityLength: AssuranceValidityLengthMap[keyof AssuranceValidityLengthMap] // 0 | 1 | 2
+```
+
+
